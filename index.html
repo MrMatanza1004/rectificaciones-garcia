@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rectificaciones García | Taller de rectificación y maquinado automotriz en Chihuahua</title>
+  <meta name="description" content="Rectificaciones García en Chihuahua, Chih. Rectificación de motores, culatas, cigüeñales y maquinado automotriz. Cotiza por WhatsApp." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="format-detection" content="telephone=yes" />
+
+  <style>
+    /* ============ TOKENS ============ */
+    :root {
+      --bg: #0f172a;
+      --text: #0f172a;
+      --muted: #5b6475;
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --line: #e5e7eb;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --max: 1120px;
+      --wa: #25D366;
+      --wa-dark: #1ebe5b;
+
+      /* Espaciado fluido */
+      --space-section: clamp(3rem, 7vw, 5rem);
+      --space-gap: clamp(1rem, 2.5vw, 1.5rem);
+      --pad-card: clamp(1.25rem, 3vw, 1.9rem);
+    }
+
+    /* ============ RESET ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: #f8fafc;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    /* ============ TOPBAR ============ */
+    .topbar {
+      background: var(--bg);
+      color: #fff;
+      font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+      padding: 0.6rem 0;
+    }
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .topbar a { color: #fde68a; font-weight: 700; }
+    .topbar .topbar-loc { display: inline; }
+    @media (max-width: 520px) {
+      .topbar .topbar-loc { display: none; }
+      .topbar .container { justify-content: center; }
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7f1d1d);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+    }
+    .brand-text { min-width: 0; }
+    .brand small {
+      display: block;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+    .brand .brand-name {
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    /* Navegación desktop */
+    .nav-links {
+      display: flex;
+      gap: clamp(1rem, 2vw, 1.5rem);
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Botón hamburguesa */
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      position: relative;
+      transition: 0.25s ease;
+    }
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.25s ease;
+    }
+    .hamburger span::before { top: -7px; }
+    .hamburger span::after  { top: 7px; }
+
+    .hamburger.is-open span { background: transparent; }
+    .hamburger.is-open span::before { top: 0; transform: rotate(45deg); }
+    .hamburger.is-open span::after  { top: 0; transform: rotate(-45deg); }
+
+    /* Menú móvil desplegable */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(85%, 340px);
+      height: 100%;
+      background: #fff;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+    }
+    .mobile-menu.is-open .mobile-menu-panel {
+      transform: translateX(0);
+    }
+    .mobile-menu-panel a {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mobile-menu-panel a:hover { background: #f1f5f9; }
+    .mobile-menu-panel .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .mobile-menu-close {
+      align-self: flex-end;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ============ BOTONES ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.28);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+    }
+    .btn-wa:hover { background: var(--wa-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--bg);
+      border: 2px solid #e2e8f0;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ============ HERO ============ */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.18), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(220, 38, 38, 0.22), transparent 32%),
+        linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e293b 100%);
+      color: #fff;
+      padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 5.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.5rem, 4vw, 2.75rem);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      font-size: clamp(0.72rem, 1.8vw, 0.8rem);
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5.5vw, 4rem);
+      line-height: 1.08;
+      margin: 0 0 1.1rem;
+      letter-spacing: -0.04em;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.08rem);
+      color: #dbe4f0;
+      max-width: 620px;
+      margin: 0 0 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+      color: #cbd5e1;
+      font-size: clamp(0.8rem, 1.8vw, 0.875rem);
+    }
+    .hero-meta strong { color: #fff; }
+
+    .hero-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 22px;
+      padding: var(--pad-card);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+    }
+    .hero-card h2 { margin: 0 0 0.4rem; font-size: clamp(1.15rem, 2.5vw, 1.35rem); }
+    .hero-card p { color: var(--muted); margin: 0 0 1.1rem; font-size: 0.9rem; }
+
+    .contact-list { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
+
+    .contact-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fafc;
+      transition: 0.15s ease;
+    }
+    a.contact-item:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #fee2e2;
+      color: var(--primary);
+      font-weight: 900;
+      flex: 0 0 auto;
+      font-size: 0.95rem;
+    }
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+    .contact-item strong {
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      word-break: break-word;
+    }
+
+    /* ============ SECCIONES ============ */
+    section { padding: var(--space-section) 0; }
+
+    .section-head { max-width: 720px; margin-bottom: clamp(1.75rem, 4vw, 2.25rem); }
+    .section-head .kicker {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: clamp(0.72rem, 1.6vw, 0.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 4vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+    .section-head p { color: var(--muted); margin: 0; font-size: clamp(0.95rem, 2vw, 1rem); }
+
+    /* ============ SERVICIOS (grid adaptativo) ============ */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: var(--space-gap);
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: var(--pad-card);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+    .service-card .num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fff7ed;
+      color: #c2410c;
+      font-weight: 900;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+    }
+    .service-card h3 { margin: 0 0 0.5rem; font-size: clamp(1rem, 2.2vw, 1.08rem); }
+    .service-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* ============ SPLIT (Por qué elegirnos) ============ */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: clamp(1.5rem, 4vw, 2.5rem);
+      align-items: center;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .check-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      color: #334155;
+      font-size: clamp(0.92rem, 2vw, 1rem);
+    }
+    .check-list li::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #166534;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.72rem;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+      border-radius: 22px;
+      padding: clamp(1.5rem, 3.5vw, 2.25rem);
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.25);
+    }
+    .quote-box h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      letter-spacing: -0.03em;
+    }
+    .quote-box p { color: #fee2e2; margin: 0 0 1.25rem; font-size: clamp(0.95rem, 2vw, 1rem); }
+    .quote-box .btn-outline { background: #fff; border-color: #fff; color: #991b1b; }
+
+    /* ============ CONTACTO ============ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: var(--space-gap);
+      align-items: start;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: var(--pad-card);
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid { display: grid; gap: 1rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: #334155;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 16px; /* ≥16px evita zoom automático en iOS */
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: 0.15s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--wa);
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.15);
+    }
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .form-note { font-size: 0.75rem; color: var(--muted); margin: 0; }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: 0.4rem 0;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--bg);
+      color: #cbd5e1;
+      padding: 2rem 0;
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer strong { color: #fff; }
+
+    /* ============ CTA FLOTANTE (desktop) ============ */
+    .floating-wa {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 80;
+      background: var(--wa);
+      color: #fff;
+      padding: 0.9rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s ease;
+    }
+    .floating-wa:hover { transform: translateY(-2px); background: var(--wa-dark); }
+
+    /* ============ BARRA MÓVIL (aparece solo en móvil/tablet) ============ */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      gap: 0.5rem;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
+    }
+    .mobile-cta-bar .btn {
+      flex: 1;
+      min-height: 48px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* ============ BREAKPOINTS ============ */
+    /* Tablet y abajo: menú hamburguesa */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+      .mobile-menu { display: block; }
+
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 2rem; }
+      .hero-card { order: 2; }
+      .hero-content { order: 1; }
+    }
+
+    /* Móvil: barra CTA inferior */
+    @media (max-width: 768px) {
+      .floating-wa { display: none; }
+      .mobile-cta-bar { display: flex; }
+      body { padding-bottom: 76px; } /* espacio para la barra */
+
+      .hero-actions { gap: 0.5rem; }
+      .hero-actions .btn { flex: 1 1 auto; min-width: 140px; }
+    }
+
+    /* Móvil pequeño */
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 1.5rem); }
+      .hero h1 { font-size: 1.65rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .contact-item { padding: 0.65rem; }
+      .brand small { display: none; } /* simplifica el brand en pantallas muy chicas */
+    }
+
+    /* Landscape móvil */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero { padding: 1.5rem 0 2rem; }
+      .hero-card { padding: 1rem; }
+      header { position: relative; }
+    }
+
+    /* Pantallas grandes */
+    @media (min-width: 1400px) {
+      :root { --max: 1240px; }
+    }
+
+    /* Preferencias de accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-loc">Rectificación y maquinado automotriz en Chihuahua, Chih.</span>
+      <span>Tel. <a href="tel:+526141963521">614 196 3521</a></span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Rectificaciones García - Inicio">
+        <span class="brand-mark" aria-hidden="true">RG</span>
+        <span class="brand-text">
+          <span class="brand-name">Rectificaciones García</span>
+          <small>Chihuahua, Chihuahua</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Por qué elegirnos</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener"
+           href="https://wa.me/526141963521?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20rectificaci%C3%B3n.">
+          💬 WhatsApp
+        </a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-panel" role="dialog" aria-label="Menú de navegación">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">×</button>
+      <a href="#servicios">🔧 Servicios</a>
+      <a href="#nosotros">⭐ Por qué elegirnos</a>
+      <a href="#contacto">📩 Contacto</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener"
+         href="https://wa.me/526141963521?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n.">
+        💬 WhatsApp
+      </a>
+      <a class="btn btn-primary" href="tel:+526141963521">📞 614 196 3521</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Atención directa en Chihuahua</div>
+          <h1>Rectificación y maquinado automotriz con atención personalizada</h1>
+          <p>
+            En <strong>Rectificaciones García</strong> trabajamos con diagnóstico claro y cotización directa
+            para ayudarte a reparar tu motor o pieza automotriz. Escríbenos por WhatsApp o llámanos.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener"
+               href="https://wa.me/526141963521?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20rectificaci%C3%B3n%20automotriz.">
+              💬 WhatsApp
+            </a>
+            <a class="btn btn-primary" href="tel:+526141963521">📞 Llamar</a>
+            <a class="btn btn-outline" href="#contacto">Cotizar</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>Ubicación:</strong> Plaza de las 3 Culturas 4, Col. 2 de Octubre</span>
+            <span><strong>C.P.:</strong> 31375</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Contacto directo</h2>
+          <p>Comunícate con el taller para cotizar tu servicio.</p>
+
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+526141963521">
+              <span class="contact-icon" aria-hidden="true">☎</span>
+              <span>
+                <small>Teléfono</small>
+                <strong>614 196 3521</strong>
+              </span>
+            </a>
+
+            <a class="contact-item" target="_blank" rel="noopener"
+               href="https://wa.me/526141963521?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios.">
+              <span class="contact-icon" style="background:#dcfce7;color:#166534;" aria-hidden="true">💬</span>
+              <span>
+                <small>WhatsApp</small>
+                <strong>Escríbenos ahora</strong>
+              </span>
+            </a>
+
+            <a class="contact-item" href="mailto:rectificaciones-garcia@yahoo.com.mx">
+              <span class="contact-icon" aria-hidden="true">✉</span>
+              <span>
+                <small>Correo</small>
+                <strong>rectificaciones-garcia@yahoo.com.mx</strong>
+              </span>
+            </a>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <span>
+                <small>Dirección</small>
+                <strong>Plaza de las 3 Culturas 4, Col. 2 de Octubre, C.P. 31375, Chihuahua, Chih.</strong>
+              </span>
+            </div>
+          </div>
+
+          <a class="btn btn-wa" style="width:100%;" target="_blank" rel="noopener"
+             href="https://wa.me/526141963521?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20rectificaci%C3%B3n.">
+            💬 Pedir cotización
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Servicios</div>
+          <h2>Soluciones de rectificación y maquinado para tu motor</h2>
+          <p>Servicios automotrices enfocados en reparación y precisión. Consulta disponibilidad y cotización directamente con el taller.</p>
+        </div>
+
+        <div class="services">
+          <article class="service-card">
+            <div class="num">01</div>
+            <h3>Rectificación de motores</h3>
+            <p>Revisión y trabajo de rectificación para motores que requieren reparación o ajuste.</p>
+          </article>
+          <article class="service-card">
+            <div class="num">02</div>
+            <h3>Maquinado de culatas</h3>
+            <p>Servicio de maquinado y ajuste de culatas según las necesidades de tu vehículo.</p>
+          </article>
+          <article class="service-card">
+            <div class="num">03</div>
+            <h3>Cigüeñales y bielas</h3>
+            <p>Trabajos de rectificación y ajuste para cigüeñales y bielas.</p>
+          </article>
+          <article class="service-card">
+            <div class="num">04</div>
+            <h3>Balanceo de piezas</h3>
+            <p>Balanceo y revisión de piezas para mejorar el funcionamiento del motor.</p>
+          </article>
+          <article class="service-card">
+            <div class="num">05</div>
+            <h3>Diagnóstico y cotización</h3>
+            <p>Te orientamos sobre el trabajo necesario y te compartimos una cotización directa.</p>
+          </article>
+          <article class="service-card">
+            <div class="num">06</div>
+            <h3>Atención personalizada</h3>
+            <p>Trato directo con el taller para resolver dudas antes de iniciar el trabajo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" style="background:#fff;">
+      <div class="container split">
+        <div>
+          <div class="section-head" style="margin-bottom:0;">
+            <div class="kicker">Por qué elegirnos</div>
+            <h2>Atención directa y trabajos enfocados en la precisión</h2>
+            <p>Si buscas un taller en Chihuahua para rectificación y maquinado automotriz, en Rectificaciones García puedes consultar tu caso por WhatsApp, teléfono o correo.</p>
+          </div>
+
+          <ul class="check-list">
+            <li>Comunicación directa con el taller.</li>
+            <li>Cotización según el trabajo requerido.</li>
+            <li>Servicios de rectificación y maquinado automotriz.</li>
+            <li>Ubicación en Col. 2 de Octubre, Chihuahua, Chih.</li>
+          </ul>
+        </div>
+
+        <div class="quote-box">
+          <h2>¿Tu motor necesita revisión?</h2>
+          <p>Escríbenos por WhatsApp al <strong>614 196 3521</strong> o llámanos para solicitar tu cotización.</p>
+          <a class="btn btn-outline" target="_blank" rel="noopener"
+             href="https://wa.me/526141963521?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20rectificaci%C3%B3n%20automotriz.">
+            💬 Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Contacto</div>
+          <h2>Solicita tu cotización por WhatsApp</h2>
+          <p>Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar al taller.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel">
+            <h3 style="margin-top:0;">Datos del negocio</h3>
+
+            <div class="contact-list">
+              <a class="contact-item" href="tel:+526141963521">
+                <span class="contact-icon" aria-hidden="true">☎</span>
+                <span>
+                  <small>Teléfono</small>
+                  <strong>614 196 3521</strong>
+                </span>
+              </a>
+
+              <a class="contact-item" target="_blank" rel="noopener"
+                 href="https://wa.me/526141963521?text=Hola%2C%20quiero%20informaci%C3%B3n.">
+                <span class="contact-icon" style="background:#dcfce7;color:#166534;" aria-hidden="true">💬</span>
+                <span>
+                  <small>WhatsApp</small>
+                  <strong>Escríbenos ahora</strong>
+                </span>
+              </a>
+
+              <a class="contact-item" href="mailto:rectificaciones-garcia@yahoo.com.mx">
+                <span class="contact-icon" aria-hidden="true">✉</span>
+                <span>
+                  <small>Correo</small>
+                  <strong>rectificaciones-garcia@yahoo.com.mx</strong>
+                </span>
+              </a>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">📍</span>
+                <span>
+                  <small>Dirección</small>
+                  <strong>Plaza de las 3 Culturas 4, Col. 2 de Octubre, C.P. 31375, Chihuahua, Chih.</strong>
+                </span>
+              </div>
+            </div>
+
+            <a class="map-link" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=Plaza%20de%20las%203%20Culturas%204%2C%20Col.%202%20de%20Octubre%2C%20C.P.%2031375%2C%20Chihuahua%2C%20Chih.">
+              Ver ubicación en Google Maps →
+            </a>
+          </div>
+
+          <div class="panel">
+            <form class="form-grid" id="quoteForm" novalidate>
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Tu nombre"
+                       autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" inputmode="tel"
+                       placeholder="Tu teléfono" autocomplete="tel" required />
+              </div>
+
+              <div class="field">
+                <label for="servicio">Servicio requerido</label>
+                <select id="servicio" name="servicio" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Rectificación de motores</option>
+                  <option>Maquinado de culatas</option>
+                  <option>Cigüeñales y bielas</option>
+                  <option>Balanceo de piezas</option>
+                  <option>Diagnóstico y cotización</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas"></textarea>
+              </div>
+
+              <button class="btn btn-wa" type="submit">💬 Enviar solicitud por WhatsApp</button>
+              <p class="form-note">Al enviar, se abrirá WhatsApp con tu mensaje listo para enviarlo al taller.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div>
+        <strong>Rectificaciones García</strong><br />
+        Chihuahua, Chihuahua
+      </div>
+      <div>WhatsApp / Tel. <a href="tel:+526141963521" style="color:#fde68a;">614 196 3521</a></div>
+    </div>
+  </footer>
+
+  <!-- CTA flotante (desktop) -->
+  <a class="floating-wa" target="_blank" rel="noopener"
+     href="https://wa.me/526141963521?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios.">
+    💬 WhatsApp
+  </a>
+
+  <!-- Barra CTA móvil -->
+  <div class="mobile-cta-bar" role="region" aria-label="Acciones rápidas">
+    <a class="btn btn-primary" href="tel:+526141963521">📞 Llamar</a>
+    <a class="btn btn-wa" target="_blank" rel="noopener"
+       href="https://wa.me/526141963521?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n.">
+      💬 WhatsApp
+    </a>
+  </div>
+
+  <script>
+    /* ============ CONFIG ============ */
+    // Cambia este número si el negocio usa otro WhatsApp (formato: 52 + 10 dígitos)
+    const WHATSAPP_NUMBER = "526141963521";
+
+    /* ============ MENÚ MÓVIL ============ */
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+    function openMenu() {
+      mobileMenu.classList.add("is-open");
+      mobileMenu.setAttribute("aria-hidden", "false");
+      hamburger.classList.add("is-open");
+      hamburger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      hamburger.classList.remove("is-open");
+      hamburger.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    hamburger.addEventListener("click", () => {
+      mobileMenu.classList.contains("is-open") ? closeMenu() : openMenu();
+    });
+    mobileMenuClose.addEventListener("click", closeMenu);
+    mobileMenu.addEventListener("click", (e) => {
+      if (e.target === mobileMenu) closeMenu();
+    });
+    document.querySelectorAll(".mobile-menu-panel a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    /* ============ FORMULARIO → WHATSAPP ============ */
+    const form = document.getElementById("quoteForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nombre   = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const servicio = document.getElementById("servicio").value;
+      const mensaje  = document.getElementById("mensaje").value.trim();
+
+      if (!nombre || !telefono || !servicio) {
+        alert("Por favor completa nombre, teléfono y servicio.");
+        return;
+      }
+
+      const texto =
+        `Hola, quiero solicitar una cotización.\n\n` +
+        `*Nombre:* ${nombre}\n` +
+        `*Teléfono:* ${telefono}\n` +
+        `*Servicio:* ${servicio}\n` +
+        `*Mensaje:* ${mensaje || "Sin mensaje adicional"}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
